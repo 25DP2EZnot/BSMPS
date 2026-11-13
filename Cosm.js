@@ -1,21 +1,17 @@
+// Kosmos fons
+
 document.addEventListener("mousemove", e => {
   let x = e.clientX / window.innerWidth;
   let y = e.clientY / window.innerHeight;
   document.body.style.backgroundPosition = (x*1000) + "px " + (y*1000) + "px";
 });
 
-
-
-function toggleImage() {
-  var imge = document.getElementById('topImage');
-  imge.classList.toggle('show');
-};
-
-
+// Portāl filma durvis
 
 const Door = document.getElementById("Door");
 const Box = document.getElementById("BOXERS_Shorts");
 const Camera = document.getElementById("Pojektors");
+
 
 
 Box?.addEventListener('click', () => {
@@ -44,6 +40,7 @@ Camera?.addEventListener('click', () => {
   }
 });
 
+// Pults
 
 const gif1 = document.getElementById("gif1");
 const gif2 = document.getElementById("gif2");
@@ -113,7 +110,7 @@ vid4?.addEventListener('click', () => {
   }
 });
 
-
+// Handijs Dendijs
 
 let AtilknePressed = false;
 
@@ -199,4 +196,19 @@ function HandyDandy() {
 
         requestAnimationFrame(flyUp);
     }, 500);
+}
+
+// Krēsls kustās
+
+const swing = document.querySelector("#Chair");
+const sound = document.querySelector("#SwingSound");
+
+if (swing && sound) {
+  swing.addEventListener("click", () => {
+    sound.currentTime = 0;
+    sound.play();
+    swing.classList.remove("animate-swing");
+    void swing.offsetWidth;
+    swing.classList.add("animate-swing");
+  });
 }
