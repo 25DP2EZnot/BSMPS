@@ -6,109 +6,13 @@ document.addEventListener("mousemove", e => {
   document.body.style.backgroundPosition = (x*1000) + "px " + (y*1000) + "px";
 });
 
-// Portāl filma durvis
-
-const Door = document.getElementById("Door");
-const Box = document.getElementById("BOXERS_Shorts");
-const Camera = document.getElementById("Pojektors");
 
 
 
-Box?.addEventListener('click', () => {
-  if (Box.style.top === '82px') {
-    Box.style.top = '137px';
-    Box.style.left = '-33px';
-    Door.style.pointerEvents = 'none';
-  } else {
-    Box.style.top = '82px';
-    Box.style.left = '517px';
-    Door.style.pointerEvents = 'auto';
-  }
-});
-
-Camera?.addEventListener('click', () => {
-  if (Door.style.opacity === '1') {
-    Door.style.opacity = '0';
-    setTimeout(() => {
-      Door.style.display = 'none';
-    }, 5000);
-  } else {
-    Door.style.display = 'block';
-    setTimeout(() => {
-      Door.style.opacity = '1';
-    }, 10);
-  }
-});
-
-// Pults
-
-const gif1 = document.getElementById("gif1");
-const gif2 = document.getElementById("gif2");
-const gif3 = document.getElementById("gif3");
-const gif4 = document.getElementById("gif4");
-
-const vid1 = document.getElementById("vid1");
-const vid2 = document.getElementById("vid2");
-const vid3 = document.getElementById("vid3");
-const vid4 = document.getElementById("vid4");
 
 
 
-vid1?.addEventListener('click', () => {
-  if (gif1.style.display === 'block') {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  } else {
-    gif1.style.display = 'block';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  }
-});
 
-vid2?.addEventListener('click', () => {
-  if (gif2.style.display === 'block') {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  } else {
-    gif1.style.display = 'none';
-    gif2.style.display = 'block';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  }
-});
-
-vid3?.addEventListener('click', () => {
-  if (gif3.style.display === 'block') {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  } else {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'block';
-    gif4.style.display = 'none';
-  }
-});
-
-vid4?.addEventListener('click', () => {
-  if (gif4.style.display === 'block') {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'none';
-  } else {
-    gif1.style.display = 'none';
-    gif2.style.display = 'none';
-    gif3.style.display = 'none';
-    gif4.style.display = 'block';
-  }
-});
 
 // Handijs Dendijs
 
@@ -196,19 +100,4 @@ function HandyDandy() {
 
         requestAnimationFrame(flyUp);
     }, 500);
-}
-
-// Krēsls kustās
-
-const swing = document.querySelector("#Chair");
-const sound = document.querySelector("#SwingSound");
-
-if (swing && sound) {
-  swing.addEventListener("click", () => {
-    sound.currentTime = 0;
-    sound.play();
-    swing.classList.remove("animate-swing");
-    void swing.offsetWidth;
-    swing.classList.add("animate-swing");
-  });
 }

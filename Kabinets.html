@@ -34,4 +34,38 @@
   <img src="IMG/LIETAS/Kastopletka.png" id="BOXERS_Shorts" class="Kastopletka">
   
 </body>
+<script>
+// Durvju atvēršana ar kameru un kasti
+
+const Door = document.getElementById("Door");
+const Box = document.getElementById("BOXERS_Shorts");
+const Camera = document.getElementById("Pojektors");
+
+Box?.addEventListener('click', () => {
+  if (Box.style.top === '82px') {
+    Box.style.top = '137px';
+    Box.style.left = '-33px';
+    Door.style.pointerEvents = 'none';
+  } else {
+    Box.style.top = '82px';
+    Box.style.left = '517px';
+    Door.style.pointerEvents = 'auto';
+  }
+});
+
+Camera?.addEventListener('click', () => {
+  if (Door.style.opacity === '1') {
+    Door.style.opacity = '0';
+    setTimeout(() => {
+      Door.style.display = 'none';
+    }, 5000);
+  } else {
+    Door.style.display = 'block';
+    setTimeout(() => {
+      Door.style.opacity = '1';
+    }, 10);
+  }
+});
+
+</script>
 </html>

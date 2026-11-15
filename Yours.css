@@ -422,3 +422,42 @@
   left: 250px;
   scale: 1;
 }
+
+/*VestulKaste*/
+
+.vestules {
+  top: 310px;
+  left: 760px;
+  scale: 0.5;
+}
+
+/*VestulesSpele*/
+
+.AD {
+  top: -189px;
+  left: 1300px;
+  scale: 0.4;
+}
+
+.WS {
+  top: 270px;
+  left: 1310px;
+  scale: 0.5;
+}
+
+.Enter {
+  top: -50px;
+  left: 760px;
+  scale: 0.3;
+}
+
+.Spidums{
+    position: fixed;
+    top: 90px;
+    left: 220px;
+    width: 190px;
+    height: 130px;
+    background-color: rgb(225, 225, 225, 0.55);
+    box-shadow: 10px 10px 170px 50px rgb(225, 225, 225);
+    z-index: 10;
+}

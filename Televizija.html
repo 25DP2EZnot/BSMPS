@@ -3,7 +3,7 @@
 <head>
     <link rel="stylesheet" href="Kontrole.css">
     <link rel="stylesheet" href="Yours.css">
-    <title>BSMP</title>
+    <title>BSMP Televīzija</title>
     <script src="Cosm.js" defer></script>
 </head>
 <body> 
@@ -24,4 +24,34 @@
   <img class="po ga-4" id="vid4" src="IMG/LIETAS/Remout4.png" data-InterAkebl>
 
 </body>
+<script>
+//Ekrāna pārslēgšana ar pogām
+
+  const gifs = [
+  document.getElementById("gif1"),
+  document.getElementById("gif2"),
+  document.getElementById("gif3"),
+  document.getElementById("gif4")
+];
+
+const vids = [
+  document.getElementById("vid1"),
+  document.getElementById("vid2"),
+  document.getElementById("vid3"),
+  document.getElementById("vid4")
+];
+
+vids.forEach((vid, index) => {
+  vid?.addEventListener("click", () => {
+    const isVisible = gifs[index].style.display === "block";
+
+    gifs.forEach(gif => gif.style.display = "none");
+
+    if (!isVisible) {
+      gifs[index].style.display = "block";
+    }
+  });
+});
+
+</script>
 </html>

@@ -30,4 +30,21 @@
   <audio id="SwingSound" src="AUD/Cheir/Sqeek.mp3" preload="auto"></audio>
 
 </body>
+<script>
+  // Krēsls kustās
+
+const swing = document.querySelector("#Chair");
+const sound = document.querySelector("#SwingSound");
+
+if (swing && sound) {
+  swing.addEventListener("click", () => {
+    sound.currentTime = 0;
+    sound.play();
+    swing.classList.remove("animate-swing");
+    void swing.offsetWidth;
+    swing.classList.add("animate-swing");
+  });
+}
+
+</script>
 </html>
