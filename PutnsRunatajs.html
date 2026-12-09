@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="Kontrole.css">
+    <link rel="stylesheet" href="Yours.css">
+    <title>BSMP</title>
+    <script src="Cosm.js" defer></script>
+</head>
+<body>
+    <a href="Benini.html" class="Move"></a>
+    <img src="IMG/FONI/Fons17.png" class="becground">
+    
+    <img src="IMG/LIETAS/Putns/Bird1.png" class="Birdy" id="birdy">
+    <img src="IMG/LIETAS/Kage.png" class="kage">
+
+    <div id="dialogue-wrapper">
+        <div id="bird-speech-box" class="speech-box">
+            <div class="speaker-name">Putns runātājs</div>
+            <p id="bird-text"></p>
+        </div>
+        <div id="options-container" class="options-grid"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const birdEl = document.getElementById("birdy");
+            const speechBox = document.getElementById("bird-speech-box");
+            const birdTextEl = document.getElementById("bird-text");
+            const optionsContainer = document.getElementById("options-container");
+
+            const dialogData = {
+                start: {
+                    text: "Putns runātājs izceļas ar prātu un atjautību! Kā es varu palīdzēt ceļotājam?",
+                    options: [
+                        { label: "Ko tu šeit dari?", next: "rent" },
+                        { label: "Vai tu pazīsti Alisi?", next: "alice" },
+                        { label: "Kāda ir tava suga?", next: "species" },
+                        { label: "Pastāsti ko interesantu.", next: "news" }
+                    ]
+                },
+                rent: {
+                    text: "Pēc pēdējiem kosmiskajiem piedzīvojumiem man vajadzēja mierīgu vietu. Es godīgi īrēju šo būri! Saimnieks gan nedaudz skops ar graudiem.",
+                    options: [
+                        { label: "Cik maksā īre?", next: "price" },
+                        { label: "Vai nav par šauru?", next: "cage" },
+                        { label: "Atpakaļ pie citiem jautājumiem.", next: "start" }
+                    ]
+                },
+                alice: {
+                    text: "Alise? Protams! Lieliska meitene, bet tagad viņa mācās, kamēr es baudu pelnītu atpūtu šajā koka būdā.",
+                    options: [
+                        { label: "Vai tu vēl lido kosmosā?", next: "space" },
+                        { label: "Ko tu šeit dari?", next: "rent" },
+                        { label: "Atpakaļ.", next: "start" }
+                    ]
+                },
+                species: {
+                    text: "Es esmu Putns runātājs! Gan mans vārds, gan suga. Mēs lidojam starp zvaigznēm un atceramies visu, ko dzirdam!",
+                    options: [
+                        { label: "Vai vari atkārtot ko dzirdēji šeit?", next: "gossip" },
+                        { label: "Atpakaļ.", next: "start" }
+                    ]
+                },
+                news: {
+                    text: "Uzmanies no kosmosa pirātiem! Un vēl – vakar dzirdēju, ka kāds aizmirsa aizslēgt noliktavu. Kraukš!",
+                    options: [
+                        { label: "Kurš to teica?", next: "gossip" },
+                        { label: "Paldies par brīdinājumu!", next: "start" }
+                    ]
+                },
+                price: {
+                    text: "Trīs saujas saulespuķu sēklu un divi labi stāsti nedēļā. Tīri izdevīgi!",
+                    options: [
+                        { label: "Skaidrs, runāsim par ko citu.", next: "start" }
+                    ]
+                },
+                cage: {
+                    text: "Durvis nemaz nav aizslēgtas! Man vienkārši patīk šis dizains. Šūpoles ir lieliskas.",
+                    options: [
+                        { label: "Gudri izdomāts!", next: "start" }
+                    ]
+                },
+                space: {
+                    text: "Tikai atvaļinājumā. Kosmoss nekur nepazudīs, bet šeit pa logu arī zvaigznes labi redzamas!",
+                    options: [
+                        { label: "Atpakaļ.", next: "start" }
+                    ]
+                },
+                gossip: {
+                    text: "To es nevaru atklāt bez papildu sēklu devas! Putns runātājs prot glabāt noslēpumus.",
+                    options: [
+                        { label: "Labi, jautāšu ko citu.", next: "start" }
+                    ]
+                }
+            };
+
+            const sounds = [
+                new Audio("AUD/Putns/chivina1.mp3"),
+                new Audio("AUD/Putns/chivina2.mp3"),
+                new Audio("AUD/Putns/chivina3.mp3")
+            ];
+
+            function playRandomChirp() {
+                const sound = sounds[Math.floor(Math.random() * sounds.length)];
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+
+            let isTyping = false;
+
+            function startDialogueNode(nodeKey) {
+                const node = dialogData[nodeKey];
+                if (!node) return;
+
+                optionsContainer.innerHTML = "";
+                birdTextEl.textContent = "";
+                speechBox.classList.remove("fly-away");
+                
+                requestAnimationFrame(() => {
+                    speechBox.classList.add("active");
+                });
+
+                setTimeout(() => {
+                    typeText(node.text, () => {
+                        renderOptions(node.options);
+                    });
+                }, 450);
+            }
+
+            function typeText(text, onComplete) {
+                isTyping = true;
+                let i = 0;
+                birdTextEl.textContent = "";
+                
+                playRandomChirp();
+
+                const interval = setInterval(() => {
+                    birdTextEl.textContent += text.charAt(i);
+                    
+                    if (i > 0 && i % 18 === 0) {
+                        playRandomChirp();
+                        changeBirdSprite();
+                    }
+
+                    i++;
+                    if (i >= text.length) {
+                        clearInterval(interval);
+                        isTyping = false;
+                        if (onComplete) onComplete();
+                    }
+                }, 35);
+            }
+
+            function renderOptions(options) {
+                optionsContainer.innerHTML = "";
+                const limitedOptions = options.slice(0, 4);
+
+                limitedOptions.forEach((opt, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = "option-card";
+                    btn.textContent = opt.label;
+                    optionsContainer.appendChild(btn);
+
+                    setTimeout(() => {
+                        btn.classList.add("visible");
+                    }, index * 100);
+
+                    btn.addEventListener("click", () => handleOptionSelect(btn, opt.next));
+                });
+            }
+
+            function handleOptionSelect(selectedBtn, nextNodeKey) {
+                if (isTyping) return;
+                const allCards = Array.from(document.querySelectorAll(".option-card"));
+
+                allCards.forEach(card => {
+                    card.classList.add("stack-to-top");
+                    if (card === selectedBtn) {
+                        card.classList.add("selected-card");
+                    } else {
+                        card.classList.add("unselected-card");
+                    }
+                });
+
+                setTimeout(() => {
+                    speechBox.classList.add("fly-away");
+                    allCards.forEach(card => card.classList.add("fly-away"));
+                }, 500);
+
+                setTimeout(() => {
+                    speechBox.classList.remove("active", "fly-away");
+                    startDialogueNode(nextNodeKey);
+                }, 1050);
+            }
+
+            const startLeft = 390;
+            const baseTop = 350;
+            let currentSprite = 1;
+            let isJumping = false;
+
+            function changeBirdSprite() {
+                let nextSprite;
+                do {
+                    nextSprite = Math.floor(Math.random() * 8) + 1;
+                } while (nextSprite === currentSprite);
+                
+                currentSprite = nextSprite;
+                birdEl.src = `IMG/LIETAS/Putns/Bird${currentSprite}.png`;
+            }
+
+            birdEl.addEventListener("mouseenter", () => {
+                changeBirdSprite();
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.4) {
+                    changeBirdSprite();
+                }
+            }, 2500);
+
+            setInterval(() => {
+                if (isJumping) return;
+                const offset = Math.floor(Math.random() * 201) - 100;
+                birdEl.style.left = `${startLeft + offset}px`;
+            }, 3200);
+
+            function triggerJump() {
+                if (isJumping) return;
+                isJumping = true;
+
+                const jumpHeight = Math.floor(Math.random() * 30) + 20;
+                birdEl.style.transition = "top 0.18s ease-out, left 0.4s ease-out";
+                birdEl.style.top = `${baseTop - jumpHeight}px`;
+
+                setTimeout(() => {
+                    birdEl.style.transition = "top 0.15s ease-in, left 0.4s ease-out";
+                    birdEl.style.top = `${baseTop}px`;
+                }, 180);
+
+                setTimeout(() => {
+                    birdEl.classList.remove("bird-squish");
+                    void birdEl.offsetWidth;
+                    birdEl.classList.add("bird-squish");
+                    changeBirdSprite();
+                    isJumping = false;
+                }, 330);
+            }
+
+            setInterval(() => {
+                if (Math.random() > 0.35) {
+                    triggerJump();
+                }
+            }, 4500);
+
+            setTimeout(() => {
+startDialogueNode("start");
+}, 600);
+});
+</script>
+</body>
