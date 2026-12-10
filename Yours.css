@@ -608,7 +608,7 @@ main article img {
 
 .Birdy {
     position: absolute;
-    top: 350px;
+    top: 420px;
     left: 390px;
     transform: scale(1.6);
     transform-origin: bottom center;
@@ -630,11 +630,40 @@ main article img {
 
 #dialogue-wrapper {
     position: absolute;
-    top: 80px;
-    right: 60px;
-    width: 480px;
+    top: 50%;
+    left: 60%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 650px;
     z-index: 20;
     font-family: 'Courier New', Courier, monospace;
+}
+
+.speech-box {
+    padding: 30px;
+    max-height: 500px;
+}
+
+.speaker-name {
+    font-size: 1.65em;
+    margin-bottom: 15px;
+}
+
+#bird-text {
+    font-size: 1.575em;
+    line-height: 1.4;
+    min-height: 90px;
+}
+
+.options-grid {
+    gap: 18px;
+    margin-top: 27px;
+}
+
+.option-card {
+    padding: 18px 22px;
+    font-size: 1.425em;
+    border-radius: 12px;
 }
 
 .speech-box {
@@ -742,3 +771,299 @@ main article img {
     opacity: 0;
     transition: all 0.5s ease-in;
 }
+
+.Birdy {
+    width: 245px;
+    height: 306px;
+    object-fit: contain;
+}
+
+.kage {
+    position: absolute;
+    z-index: 6;
+}
+
+.Birdy {
+    z-index: 5;
+}
+
+.cabin_up {
+    position: absolute;
+    z-index: 4;
+}
+
+.seklas {
+    position: absolute;
+    z-index: 5;
+    cursor: pointer;
+    transition: transform 1.2s ease;
+}
+
+.candieses {
+    position: absolute;
+    z-index: 6;
+    cursor: pointer;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.cabin_up {
+    position: absolute;
+    top: 700px;
+    left: 1300px;
+    scale: 1;
+}
+
+.seklas {
+    position: absolute;
+    top: 220px;
+    left: 1100px;
+    scale: 0.3;
+}
+
+.candieses {
+    position: absolute;
+    top: 220px;
+    left: 1100px;
+    scale: 0.4;
+}
+
+.candieses.moved {
+    transform: translateX(180px) rotate(25deg);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.seklas.flying {
+    animation: SeedsFly 1.4s ease-in-out forwards;
+    pointer-events: none;
+}
+
+@keyframes SeedsFly {
+    0% {
+        transform: translate(0, 0) scale(1) rotateY(0deg) rotate(0deg);
+    }
+    35% {
+        transform: translate(-1253px, -100px) scale(0.85) rotateY(180deg) rotate(120deg);
+    }
+    70% {
+        transform: translate(-2526px, -180px) scale(0.65) rotateY(360deg) rotate(240deg);
+    }
+    100% {
+        transform: translate(-3795px, 0px) scale(0.5) rotateY(360deg) rotate(360deg);
+    }
+}
+
+.Birdy.bird-emerge {
+    animation: BirdEmerge 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes BirdEmerge {
+    0% {
+        rotate: -25deg;
+    }
+    25% {
+        rotate: 20deg;
+    }
+    50% {
+        rotate: -15deg;
+    }
+    75% {
+        rotate: 10deg;
+    }
+    100% {
+        rotate: 0deg;
+    }
+}
+
+.option-card.asked {
+    background: rgba(15, 12, 10, 0.95);
+    border-color: #705638;
+    color: #a18d70;
+}
+
+
+.option-card.seed-requested {
+    background: rgba(115, 91, 55, 0.95);
+    border-color: #ffe099;
+    color: #fff0c9;
+    box-shadow: 0 0 8px rgba(255, 224, 153, 0.35);
+}
+
+.option-card.asked {
+    background: rgba(15, 12, 10, 0.95);
+    border-color: #705638;
+    color: #a18d70;
+}
+
+#birdTextEl {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/*Handijs dendijs*/
+
+.CloseClose {
+  top: -460px;
+  left: 1190px;
+  scale: 0.45;
+  width: 843px;
+  height: 1875px;
+}
+
+.AtvClose {
+  top: 700px;
+  left: 1230px;
+  scale: 0.45;
+  width: 767px;
+  height: 264px;
+}
+
+#Spabis, #Atilkne {
+    cursor: pointer;
+}
+
+.Bookface1 {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.Bookface2 {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.Bookface3 {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.Bookface4 {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.BooksIDKsomen {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.Letoutme {
+  top: 491px;
+  left: 1393px;
+  scale: 0.1;
+}
+
+#HandyDandy {
+    display: none;
+    position: relative;
+}
+
+.Re_lid_juice {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.unintrestoboko {
+  top: 0px;
+  left: 0px;
+  scale: 0.1;
+}
+
+.miniWindow {
+    position: absolute;
+    top: 202px;
+    left: 1490px;
+    width: 245px;
+    height: 570px;
+    overflow: auto;
+    border: 2px solid #654321;
+    background: black;
+    z-index: 15;
+}
+
+.miniWindow img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.miniWindow::-webkit-scrollbar {
+    display: none;
+}
+
+#Spabis, #Atilkne {
+    z-index: 20;
+}
+
+.miniWindow {
+    z-index: 15;
+}
+
+#HandyDandy {
+    position: absolute;
+    z-index: 30;
+}
+
+/* .miniWindow {
+    position: absolute;
+    top: 62px;
+    left: 1140px;
+    width: 325px;
+    height: 760px;
+    overflow: auto;
+    border: 2px solid #654321;
+    background: black;
+    z-index: 15;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.miniWindow::-webkit-scrollbar {
+    display: none;
+} */
+
+.miniWindow > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.itams_skap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.itams_skap img {
+    position: absolute;
+    height: clamp(100px, 50%, 200px);
+    width: auto;
+    z-index: 2;
+}
+
+.Bookface1 { top: -2%; left: 0%; scale: 0.7; }
+.Bookface2 { top: -2%; left: 15%; scale: 0.7; }
+.Bookface3 { top: -2%; left: 30%; scale: 0.7; }
+.Bookface4 { top: -2%; left: 45%; scale: 0.7; }
+.BooksIDKsomen { top: 57%; left: 36%; scale: 0.7; }
+.cube { top: 59%; left: -15%; scale: 0.5; }
+.Fire_News { top: 91%; right: -10%; scale: 0.7; }
+.history_of_Sti { top: 85%; left: 11%; scale: 0.7; }
+.mini_bookeies { top: 141%; left: -3%; scale: 0.8; }
+.pochta { top: 379%; right: 7%; scale: 0.5; }
+.Re_lid_juice { top: 172%; left: 20%; scale: 0.6; }
+.shahas { top: 27%; left: -7%; scale: 0.7; }
+.ship { top: 264%; right: -62%; scale: 0.3; }
+.unintrestoboko { top: 315%; left: 5%; scale: 0.7; }

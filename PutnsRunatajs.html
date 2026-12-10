@@ -20,241 +20,489 @@
         </div>
         <div id="options-container" class="options-grid"></div>
     </div>
+        
+    <img src="IMG/LIETAS/cabin_up.png" class="cabin_up">
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const birdEl = document.getElementById("birdy");
-            const speechBox = document.getElementById("bird-speech-box");
-            const birdTextEl = document.getElementById("bird-text");
-            const optionsContainer = document.getElementById("options-container");
+    <img src="IMG/LIETAS/seklas.png"
+        class="seklas" id="seklas" data-InterAkebl>
 
-            const dialogData = {
-                start: {
-                    text: "Putns runātājs izceļas ar prātu un atjautību! Kā es varu palīdzēt ceļotājam?",
-                    options: [
-                        { label: "Ko tu šeit dari?", next: "rent" },
-                        { label: "Vai tu pazīsti Alisi?", next: "alice" },
-                        { label: "Kāda ir tava suga?", next: "species" },
-                        { label: "Pastāsti ko interesantu.", next: "news" }
-                    ]
-                },
-                rent: {
-                    text: "Pēc pēdējiem kosmiskajiem piedzīvojumiem man vajadzēja mierīgu vietu. Es godīgi īrēju šo būri! Saimnieks gan nedaudz skops ar graudiem.",
-                    options: [
-                        { label: "Cik maksā īre?", next: "price" },
-                        { label: "Vai nav par šauru?", next: "cage" },
-                        { label: "Atpakaļ pie citiem jautājumiem.", next: "start" }
-                    ]
-                },
-                alice: {
-                    text: "Alise? Protams! Lieliska meitene, bet tagad viņa mācās, kamēr es baudu pelnītu atpūtu šajā koka būdā.",
-                    options: [
-                        { label: "Vai tu vēl lido kosmosā?", next: "space" },
-                        { label: "Ko tu šeit dari?", next: "rent" },
-                        { label: "Atpakaļ.", next: "start" }
-                    ]
-                },
-                species: {
-                    text: "Es esmu Putns runātājs! Gan mans vārds, gan suga. Mēs lidojam starp zvaigznēm un atceramies visu, ko dzirdam!",
-                    options: [
-                        { label: "Vai vari atkārtot ko dzirdēji šeit?", next: "gossip" },
-                        { label: "Atpakaļ.", next: "start" }
-                    ]
-                },
-                news: {
-                    text: "Uzmanies no kosmosa pirātiem! Un vēl – vakar dzirdēju, ka kāds aizmirsa aizslēgt noliktavu. Kraukš!",
-                    options: [
-                        { label: "Kurš to teica?", next: "gossip" },
-                        { label: "Paldies par brīdinājumu!", next: "start" }
-                    ]
-                },
-                price: {
-                    text: "Trīs saujas saulespuķu sēklu un divi labi stāsti nedēļā. Tīri izdevīgi!",
-                    options: [
-                        { label: "Skaidrs, runāsim par ko citu.", next: "start" }
-                    ]
-                },
-                cage: {
-                    text: "Durvis nemaz nav aizslēgtas! Man vienkārši patīk šis dizains. Šūpoles ir lieliskas.",
-                    options: [
-                        { label: "Gudri izdomāts!", next: "start" }
-                    ]
-                },
-                space: {
-                    text: "Tikai atvaļinājumā. Kosmoss nekur nepazudīs, bet šeit pa logu arī zvaigznes labi redzamas!",
-                    options: [
-                        { label: "Atpakaļ.", next: "start" }
-                    ]
-                },
-                gossip: {
-                    text: "To es nevaru atklāt bez papildu sēklu devas! Putns runātājs prot glabāt noslēpumus.",
-                    options: [
-                        { label: "Labi, jautāšu ko citu.", next: "start" }
-                    ]
-                }
-            };
-
-            const sounds = [
-                new Audio("AUD/Putns/chivina1.mp3"),
-                new Audio("AUD/Putns/chivina2.mp3"),
-                new Audio("AUD/Putns/chivina3.mp3")
-            ];
-
-            function playRandomChirp() {
-                const sound = sounds[Math.floor(Math.random() * sounds.length)];
-                sound.currentTime = 0;
-                sound.play().catch(() => {});
+    <img src="IMG/LIETAS/U_gona_eat_me.png"
+        data-InterAkebl class="candieses" id="candies" data-InterAkebl>
+    
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const birdEl = document.getElementById("birdy");
+        const speechBox = document.getElementById("bird-speech-box");
+        const birdTextEl = document.getElementById("bird-text");
+        const optionsContainer = document.getElementById("options-container");
+        
+        const dialogData = {
+            start: {
+                text: "Putns runātājs izceļas ar prātu un atjautību! Kā es varu palīdzēt ceļotājam?",
+                options: [
+                    { label: "Ko tu šeit dari?", next: "rent" },
+                    { label: "Vai tu pazīsti...?", next: "kurus" },
+                    { label: "Kāda ir tava suga?", next: "species" },
+                    { label: "Pastāsti ko interesantu.", next: "news" },
+                    { label: "Pastāsti ko dzirdēji.", next: "gossip" }
+                ]
+            },
+            rent: {
+                text: "Pēc pēdējiem kosmiskajiem piedzīvojumiem man vajadzēja mierīgu vietu. Es godīgi īrēju šo būri! Saimnieks gan nedaudz skops ar graudiem.",
+                options: [
+                    { label: "Cik maksā īre?", next: "price" },
+                    { label: "Vai nav par šauru?", next: "cage" },
+                    { label: "Saimnieks?", next: "saimnieks" },
+                    { label: "Atpakaļ pie citiem jautājumiem.", next: "start" }
+                ]
+            },
+            alice: {
+                text: "Alise? Protams! Lieliska meitene, bet tagad viņa mācās, kamēr es baudu pelnītu atpūtu šajā koka būdā. Doma pavadīt šo laika periodu šeit bija laba doma.",
+                options: [
+                    { label: "Vai tu vēl lido kosmosā?", next: "space" },
+                    { label: "Ko tu šeit dari?", next: "rent" },
+                    { label: "Kādā laika periodā?", next: "nakotnieks" },
+                    { label: "Atpakaļ.", next: "start" }
+                ]
+            },
+            species: {
+                text: "Es esmu Putns runātājs! Tas gan ir mans vārds, gan suga. Mēs, Putni runātāji, lidojam starp zvaigznēm un atceramies visu, ko dzirdam!",
+                options: [
+                    { label: "Vai vari atkārtot, ko dzirdēji šeit?", next: "gossip" },
+                    { label: "Atpakaļ.", next: "start" }
+                ]
+            },
+            news: {
+                text: "Uzmanies no pirātiem, citādi viņi tev parādīs nozagtas filmas! Amm... Vakar dzirdēju, ka kāds aizslēdza noliktavu.",
+                options: [
+                    { label: "Kurš to teica?", next: "gossip" },
+                    { label: "Noliktavu?", next: "noliktavu" },
+                    { label: "Paldies par brīdinājumu!", next: "start" }
+                ]
+            },
+            price: {
+                text: "Trīs saujas saulespuķu sēklu dienā pret diviem labiem stāstiem nedēļā. Tīri izdevīgi, bet skopi... Vēlos vairāk sēklu, tās man garšo... Tās vēl nav tie neorganiskie replikatori, tfu... Negaršīga manta...",
+                options: [
+                    { label: "Skaidrs, runāsim par ko citu.", next: "start" }
+                ]
+            },
+            cage: {
+                text: "Durvis nemaz nav aizslēgtas! Man vienkārši patīk šis dizains. Šūpoles ir lieliskas, pat ja dažreiz tās ir neredzamas.",
+                options: [
+                    { label: "Gudri izdomāts!", next: "start" }
+                ]
+            },
+            space: {
+                text: "Tikai atvaļinājumā. Kosmoss nekur nepazudīs, bet šeit pa logu arī zvaigznes labi redzamas!",
+                options: [
+                    { label: "Atpakaļ.", next: "start" }
+                ]
+            },
+            gossip: {
+                locked: true,
+                text: "Ak, man ir ko pastāstīt! Vakar dzirdēju, ka noliktavā tikt vairs nevarot! Vēl runā, ka mežā redzēta savāda gaisma, ja nu tā ir malduguns. Un, starp citu, saimnieks meklē pazudušu atslēgu!",
+                options: [
+                    { label: "Kas mežā notika?", next: "forest" },
+                    { label: "Kam pieder atslēga?", next: "saimnieks" },
+                    { label: "Atpakaļ.", next: "fed" }
+                ]
+            },
+            forest: {
+                text: "Es pats to neredzēju, bet dzirdēju, ka gaisma pārvietojusies starp kokiem. Neizskatījās pēc parastas laternas!",
+                options: [
+                    { label: "Atpakaļ pie baumām.", next: "gossip" }
+                ]
+            },
+            key: {
+                text: "Atslēga, jā, tā pazuda. Saimnieks bēdīgs. Tā izskatās nu kā atslēga, kā tev vēl pateikt... Slēdene Mintonija sūdzas un vēlas atgūt savu atslēgu – Kipru. Nobingtons rokturis – Džils, par tās raudām nav sajūsmā, bet vismaz ar kaut ko Nokinktone Minkus ir vienis prātis...",
+                options: [
+                    { label: "Minkus?", next: "noliktavu" },
+                    { label: "Atpakaļ pie baumām.", next: "gossip" }
+                ]
+            },
+            fed: {
+                text: "Oho! Sēkliņas! Tagad gan esmu gatavs parunāt! Ko vēlies uzzināt?",
+                options: [
+                    { label: "Kas notiek šajā pasaulē?", next: "world" },
+                    { label: "Vai zini kādus noslēpumus?", next: "secrets" },
+                    { label: "Pastāsti jaunākās baumas!", next: "gossip" },
+                    { label: "Pietiks pagaidām.", next: "start" }
+                ]
+            },
+            world: {
+                text: "Šī pasaule? Tava Keptobotiskā galva aizmirsa, kur tu dzīvo? Emmm... Tā ir iespēja... Pasaule, kur tu tagad esi, ir Dzīvhauzes – Būdas. Emm, nu, būdas bēniņi, kuros es īrēju šo būri... Ja godīgi, es nezinu, kā tu te tiki, bet, kā vari apjaust, mums te ir tīri atvērtas durvis. Nezinu, ja vēlies tikt mājās, vari pamēģināt atrast saimnieku... Man liekas, telefons bija viņa izdabā... Jā, ja nepārteicos, Izdaba ir nosaukums maģiskajām papildu istabām, hehe! Viņa numurs ir... 1... Lūk...",
+                options: [
+                    { label: "Kāda izdaba?", next: "izdab" },
+                    { label: "Kādus noslēpumus?", next: "secrets" },
+                    { label: "Atpakaļ.", next: "fed" }
+                ]
+            },
+            secrets: {
+                locked: true,
+                text: "Es dzirdēju, ka pasaules bruņurupucis – Bridžertons – īrē avārijumu tāpēc, ka baidās satikt pasaules bruņurupucieni, ar kuru viņam ir subinterneta saruna, hehe. Viņam šķiet, ka pusslodzes darbs par zooparku, saimnieka uzdāvinātajiem dzīvniekiem, palīdzēs tam izaugt kā personai.",
+                options: [
+                    { label: "Pastāsti vēl!", next: "world" },
+                    { label: "Atpakaļ.", next: "fed" }
+                ]
+            },
+            kurus: {
+                text: "...Vai es pazīstu...?!",
+                options: [
+                    { label: "...Alisi.", next: "alice" },
+                    { label: "...Hendiju dendiju.", next: "hend" },
+                    { label: "Galvaskausus virtuvē.", next: "galvkaus" },
+                    { label: "Mājas galveno.", next: "saimnieks" },
+                    { label: "Mājas iemītniekus.", next: "kaimini" },
+                    { label: "Atpakaļ.", next: "start" }
+                ]
+            },
+            hend: {
+                text: "Pfff, tas dulahāns vienmēr iestrēgst kaut kādās atvilktnēs. Ar viņu var paspēlēt šahu, un viņam ir pieejama literatūra. Smieklīgi ir tas, ka tekstu viņš izlasīt nevar. Vienīgais, kas mums ir no braiļa, ir tikai viņa vēstules, ko viņš sūta Pēdai! No cita hulahāna, hahah!",
+                options: [
+                    { label: "Atpakaļ.", next: "kurus" }
+                ]
+            },
+            galvkaus: {
+                text: "Bailīga trijotne! Kādēļ Īrētājs ļauj tiem tur atrasties?",
+                options: [
+                    { label: "Atpakaļ.", next: "kurus" },
+                    { label: "Īrētājs?", next: "saimnieks" }
+                ]
+            },
+            saimnieks: {
+                locked: true,
+                text: "Saimnieks, īrētājs, šī sektora izveidotājs! Ekspekte, labs Maģis, bet, kā jau laikam minēju, skopojas ar sēklām... Labi, ka tu neskopojies, vai ne?",
+                options: [
+                    { label: "Tas gan...", next: "start" }
+                ]
+            },
+            nakotnieks: {
+                locked: true,
+                text: "Jā, es esmu no... Skaiti, tavas nākotnes! Eh, man to nevajag teikt... Bet nākotnē laika ceļošana ir kā mūsdienās parastā ceļošana. To dara tie, kuri bēg no kaut kā, tie, kuriem ir daudz naudas, tie, kuri atpūšas, vai tie, kuri bēg no kaut kā, kuriem ir daudz naudas un kuri vēlas atpūsties... Es vēlos atpūsties...",
+                options: [
+                    { label: "Tas gan...", next: "start" }
+                ]
+            },
+            noliktavu: {
+                text: "Tās ir durvis ar lauvu Nokingtonu. Minkus viņu sauc. Viņai ir augstmanīgs raksturs. Uz gobelēna viņa kolekcionēja visādas lietas. It kā sasniegumi saucas, bet tie pazuda. Tagad arī ar atslēgu noliktavu neatvērs...",
+                options: [
+                    { label: "Atslēga?", next: "key" },
+                    { label: "Tas gan...", next: "start" }
+                ]
+            },
+            izdab: {
+                locked: true,
+                text: "Izdaba, tā, kuras durvis parādās tikai filmu naktīs. Emmm... Paskaties bildēs, lielajā istabā.",
+                options: [
+                    { label: "Tas gan...", next: "start" }
+                ]
+            },
+            kaimini: {
+                text: "Oh jā, kaimiņi te nebeidzas! Nokinktoni, nobinktoni, rupuči, paklāji, dzīvnieki, cilvēki... Godīgi sakot, šajā mājā ir vairāk kaimiņu nekā siļķu mucā. Pašu siļķu... Mmm... Siļķe... Delikatese...",
+                options: [
+                    { label: "Tas gan...", next: "start" }
+                ]
+            },
+            nomnom: {
+                text: "Hmmm... Nē, es vēlos sēklas. Paēdīšu, un tad pastāstīšu... Iedosi sēklas?",
+                options: [
+                    { label: "Atpakaļ.", next: "start" }
+                ]
             }
+        };
 
-            let isTyping = false;
+        const candies = document.getElementById("candies");
+        const seeds = document.getElementById("seklas");
 
-            function startDialogueNode(nodeKey) {
-                const node = dialogData[nodeKey];
-                if (!node) return;
+        let candiesMoved = false;
+        let seedsGiven = false;
 
-                optionsContainer.innerHTML = "";
-                birdTextEl.textContent = "";
-                speechBox.classList.remove("fly-away");
-                
-                requestAnimationFrame(() => {
-                    speechBox.classList.add("active");
-                });
+        candies.addEventListener("click", () => {
+            if (candiesMoved) return;
 
-                setTimeout(() => {
-                    typeText(node.text, () => {
-                        renderOptions(node.options);
-                    });
-                }, 450);
-            }
+            candiesMoved = true;
+            candies.classList.add("moved");
+        });
 
-            function typeText(text, onComplete) {
-                isTyping = true;
-                let i = 0;
-                birdTextEl.textContent = "";
-                
-                playRandomChirp();
+        seeds.addEventListener("click", () => {
+            if (!candiesMoved || seedsGiven) return;
 
-                const interval = setInterval(() => {
-                    birdTextEl.textContent += text.charAt(i);
-                    
-                    if (i > 0 && i % 18 === 0) {
-                        playRandomChirp();
-                        changeBirdSprite();
-                    }
+            seedsGiven = true;
 
-                    i++;
-                    if (i >= text.length) {
-                        clearInterval(interval);
-                        isTyping = false;
-                        if (onComplete) onComplete();
-                    }
-                }, 35);
-            }
-
-            function renderOptions(options) {
-                optionsContainer.innerHTML = "";
-                const limitedOptions = options.slice(0, 4);
-
-                limitedOptions.forEach((opt, index) => {
-                    const btn = document.createElement("button");
-                    btn.className = "option-card";
-                    btn.textContent = opt.label;
-                    optionsContainer.appendChild(btn);
-
-                    setTimeout(() => {
-                        btn.classList.add("visible");
-                    }, index * 100);
-
-                    btn.addEventListener("click", () => handleOptionSelect(btn, opt.next));
-                });
-            }
-
-            function handleOptionSelect(selectedBtn, nextNodeKey) {
-                if (isTyping) return;
-                const allCards = Array.from(document.querySelectorAll(".option-card"));
-
-                allCards.forEach(card => {
-                    card.classList.add("stack-to-top");
-                    if (card === selectedBtn) {
-                        card.classList.add("selected-card");
-                    } else {
-                        card.classList.add("unselected-card");
-                    }
-                });
-
-                setTimeout(() => {
-                    speechBox.classList.add("fly-away");
-                    allCards.forEach(card => card.classList.add("fly-away"));
-                }, 500);
-
-                setTimeout(() => {
-                    speechBox.classList.remove("active", "fly-away");
-                    startDialogueNode(nextNodeKey);
-                }, 1050);
-            }
-
-            const startLeft = 390;
-            const baseTop = 350;
-            let currentSprite = 1;
-            let isJumping = false;
-
-            function changeBirdSprite() {
-                let nextSprite;
-                do {
-                    nextSprite = Math.floor(Math.random() * 8) + 1;
-                } while (nextSprite === currentSprite);
-                
-                currentSprite = nextSprite;
-                birdEl.src = `IMG/LIETAS/Putns/Bird${currentSprite}.png`;
-            }
-
-            birdEl.addEventListener("mouseenter", () => {
-                changeBirdSprite();
-            });
-
-            setInterval(() => {
-                if (Math.random() > 0.4) {
-                    changeBirdSprite();
-                }
-            }, 2500);
-
-            setInterval(() => {
-                if (isJumping) return;
-                const offset = Math.floor(Math.random() * 201) - 100;
-                birdEl.style.left = `${startLeft + offset}px`;
-            }, 3200);
-
-            function triggerJump() {
-                if (isJumping) return;
-                isJumping = true;
-
-                const jumpHeight = Math.floor(Math.random() * 30) + 20;
-                birdEl.style.transition = "top 0.18s ease-out, left 0.4s ease-out";
-                birdEl.style.top = `${baseTop - jumpHeight}px`;
-
-                setTimeout(() => {
-                    birdEl.style.transition = "top 0.15s ease-in, left 0.4s ease-out";
-                    birdEl.style.top = `${baseTop}px`;
-                }, 180);
-
-                setTimeout(() => {
-                    birdEl.classList.remove("bird-squish");
-                    void birdEl.offsetWidth;
-                    birdEl.classList.add("bird-squish");
-                    changeBirdSprite();
-                    isJumping = false;
-                }, 330);
-            }
-
-            setInterval(() => {
-                if (Math.random() > 0.35) {
-                    triggerJump();
-                }
-            }, 4500);
+            seeds.classList.add("flying");
+            birdEl.classList.add("bird-emerge");
 
             setTimeout(() => {
+                seeds.style.zIndex = "4";
+                birdEl.style.zIndex = "5";
+
+                candies.classList.remove("moved");
+
+                candies.removeAttribute("data-InterAkebl");
+                seeds.removeAttribute("data-InterAkebl");
+
+                startDialogueNode("fed");
+            }, 1400);
+        });
+
+        const sounds = [
+            new Audio("AUD/Putns/chivina1.mp3"),
+            new Audio("AUD/Putns/chivina2.mp3"),
+            new Audio("AUD/Putns/chivina3.mp3"),
+            new Audio("AUD/Putns/chivina4.mp3"),
+            new Audio("AUD/Putns/chivina5.mp3"),
+            new Audio("AUD/Putns/chivina6.mp3"),
+            new Audio("AUD/Putns/chivina7.mp3")
+        ];
+
+        function playRandomChirp() {
+            const sound = sounds[Math.floor(Math.random() * sounds.length)];
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+        }
+
+        let isTyping = false;
+
+        function startDialogueNode(nodeKey) {
+            let node = dialogData[nodeKey];
+            if (!node) return;
+
+            if (node.locked && !seedsGiven) {
+                nodeKey = "nomnom";
+                node = dialogData.nomnom;
+            }
+
+            optionsContainer.innerHTML = "";
+            birdTextEl.textContent = "";
+            speechBox.classList.remove("fly-away");
+
+            requestAnimationFrame(() => {
+                speechBox.classList.add("active");
+            });
+
+            setTimeout(() => {
+                typeText(node.text, () => {
+                    renderOptions(node.options);
+                });
+            }, 450);
+        }
+
+
+        let typingSpeed = 35;
+        let typingTimeout = null;
+
+        birdTextEl.addEventListener("dblclick", () => {
+            if (isTyping) {
+                typingSpeed = 3;
+            }
+        });
+
+        function typeText(text, onComplete) {
+            isTyping = true;
+            typingSpeed = 35;
+
+            let i = 0;
+            birdTextEl.textContent = "";
+
+            playRandomChirp();
+
+            function typeNext() {
+                if (i >= text.length) {
+                    isTyping = false;
+                    typingSpeed = 35;
+                    if (onComplete) onComplete();
+                    return;
+                }
+
+                birdTextEl.textContent += text.charAt(i);
+
+                if (i > 0 && i % 55 === 0) {
+                    if (Math.random() > 0.5) playRandomChirp();
+                    changeBirdSprite();
+                }
+
+                i++;
+                typingTimeout = setTimeout(typeNext, typingSpeed);
+            }
+
+            typeNext();
+        }
+
+                    
+        const askedOptions = new Set();
+        const seedRequestedOptions = new Set();
+
+        function renderOptions(options) {
+            optionsContainer.innerHTML = "";
+
+            const limitedOptions = options.slice(0, 6);
+
+            limitedOptions.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-card";
+                btn.textContent = opt.label;
+
+                if (askedOptions.has(opt.label)) {
+                    btn.classList.add("asked");
+                }
+
+                if (seedRequestedOptions.has(opt.label)) {
+                    btn.classList.add("seed-requested");
+                }
+
+                optionsContainer.appendChild(btn);
+
+                setTimeout(() => {
+                    btn.classList.add("visible");
+                }, index * 100);
+
+                btn.addEventListener("click", () => {
+                    handleOptionSelect(btn, opt.next);
+                });
+            });
+        }
+
+        
+        function handleOptionSelect(selectedBtn, nextNodeKey) {
+            if (isTyping) return;
+
+            const allCards = Array.from(
+                optionsContainer.querySelectorAll(".option-card")
+            );
+
+            const selectedIndex = allCards.indexOf(selectedBtn);
+            const rect = selectedBtn.getBoundingClientRect();
+
+            const nextNode = dialogData[nextNodeKey];
+
+            if (nextNode?.locked && !seedsGiven) {
+                seedRequestedOptions.add(selectedBtn.textContent);
+                selectedBtn.classList.add("seed-requested");
+                nextNodeKey = "nomnom";
+            } else {
+                askedOptions.add(selectedBtn.textContent);
+                selectedBtn.classList.add("asked");
+            }
+
+            allCards.forEach((card, index) => {
+                card.style.transition = "all 1s cubic-bezier(0.22, 1, 0.36, 1)";
+                card.style.position = "absolute";
+                card.style.zIndex = index === selectedIndex ? "30" : "25";
+                card.style.left = `${index * 5}px`;
+                card.style.top = `${index * 5}px`;
+
+                if (card !== selectedBtn) {
+                    card.style.transform =
+                        `rotate(${(index % 2 ? 1 : -1) * (8 + index * 3)}deg)`;
+                    card.style.opacity = "0.85";
+                }
+            });
+
+            selectedBtn.style.zIndex = "40";
+
+            const flyDuration = 1500;
+
+            selectedBtn.style.transform =
+                "translate(-100px, -100px) rotate(-12deg) scale(1.05)";
+
+            setTimeout(() => {
+                selectedBtn.style.transform =
+                    "translate(-180px, -180px) rotate(0deg) scale(1.1)";
+
+                speechBox.style.transition =
+                    "transform 0.8s ease, opacity 0.8s ease";
+
+                speechBox.classList.add("fly-away");
+
+                allCards.forEach(card => {
+                    card.style.transition = "all 0.8s ease";
+                    card.style.transform += " translateY(-500px)";
+                    card.style.opacity = "0";
+                });
+            }, flyDuration);
+
+            setTimeout(() => {
+                speechBox.classList.remove("active", "fly-away");
+                speechBox.style.transition = "";
+                startDialogueNode(nextNodeKey);
+            }, flyDuration + 850);
+        }
+
+
+        const startLeft = 390;
+        const baseTop = 350;
+        let currentSprite = 1;
+        let isJumping = false;
+
+        function changeBirdSprite() {
+            let nextSprite;
+            do {
+                nextSprite = Math.floor(Math.random() * 8) + 1;
+            } while (nextSprite === currentSprite);
+            
+            currentSprite = nextSprite;
+            birdEl.src = `IMG/LIETAS/Putns/Bird${currentSprite}.png`;
+        }
+
+        birdEl.addEventListener("mouseenter", () => {
+            changeBirdSprite();
+        });
+        
+        setInterval(() => {
+            if (Math.random() > 0.4) {
+                changeBirdSprite();
+            }
+        }, 2500);
+
+        setInterval(() => {
+            if (isJumping) return;
+
+            const offset = Math.floor(Math.random() * 201) - 100;
+            birdEl.style.left = `${startLeft + offset}px`;
+        }, 3200);
+
+        setInterval(() => {
+            if (!isTyping && !isJumping) {
+                playRandomChirp();
+            }
+        }, 7000);
+
+        birdEl.src = `IMG/LIETAS/Putns/Bird${currentSprite}.png`;
+
+
+        function triggerJump() {
+            if (isJumping) return;
+            isJumping = true;
+
+            const jumpHeight = Math.floor(Math.random() * 30) + 20;
+            birdEl.style.transition = "top 0.18s ease-out, left 0.4s ease-out";
+            birdEl.style.top = `${baseTop - jumpHeight}px`;
+
+            setTimeout(() => {
+                birdEl.style.transition = "top 0.15s ease-in, left 0.4s ease-out";
+                birdEl.style.top = `${baseTop}px`;
+            }, 180);
+
+            setTimeout(() => {
+                birdEl.classList.remove("bird-squish");
+                void birdEl.offsetWidth;
+                birdEl.classList.add("bird-squish");
+                changeBirdSprite();
+                isJumping = false;
+            }, 330);
+        }
+
+        setInterval(() => {
+            if (Math.random() > 0.35) {
+                triggerJump();
+            }
+        }, 4500);
+
+        setTimeout(() => {
 startDialogueNode("start");
 }, 600);
 });
+
 </script>
-</body>
+</head>

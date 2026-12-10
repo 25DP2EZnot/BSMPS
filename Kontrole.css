@@ -39,7 +39,7 @@ img {
   transition: 0.3s;
   opacity: 0.1;
   position: fixed;
-  z-index: 4;
+  z-index: 10;
 
   top: 90%;
   left: 10%;
